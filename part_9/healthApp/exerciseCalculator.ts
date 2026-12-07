@@ -12,7 +12,7 @@ interface Result {
   periodLength: number;
   trainingDays: number;
   success: boolean;
-  rating: number;
+  rating: Rating;
   ratingDescription: string;
   target: number;
   average: number;
@@ -24,7 +24,9 @@ interface ExerciseValues {
 }
 
 const parseArguments = (args: string[]): ExerciseValues => {
-  const rawData = args.splice(2);
+  const rawData = args.slice(2);
+
+  if (rawData.length < 2) throw new Error("Not enough arguments");
 
   const processedData: number[] = [];
 
@@ -45,26 +47,15 @@ const calculateRating = (average: number, target: number): Rating => {
   return 3;
 };
 
-const getDesciption = (rating: Rating): string => {
-  switch (rating) {
-    case 1:
-      return RatingDescription[1];
-    case 2:
-      return RatingDescription[2];
-    case 3:
-      return RatingDescription[3];
-    default:
-      throw new Error("Invalid rating!");
-  }
-};
-
 const calculateExercises = (dailyExerciseHours: number[], target: number ): Result => {
+  if (dailyExerciseHours.length === 0) throw new Error("No exercise data provided");
+
   const periodLength = dailyExerciseHours.length;
   const trainingDays = dailyExerciseHours.filter(hours => hours > 0).length;
   const average = dailyExerciseHours.reduce((a, b) => a + b, 0) / periodLength;
   const success = average >= target;
   const rating = calculateRating(average, target);
-  const ratingDescription = getDesciption(rating);
+  const ratingDescription = RatingDescription[rating];
 
   return {
     periodLength,
