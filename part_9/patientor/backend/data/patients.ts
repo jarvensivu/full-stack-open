@@ -1,4 +1,4 @@
-import { Patient, Gender } from '../src/types';
+import { type Patient, Gender } from '../src/types.ts';
 
 const patients: Patient[] = [
   {

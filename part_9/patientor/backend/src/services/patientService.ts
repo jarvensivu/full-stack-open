@@ -1,6 +1,6 @@
 import { v1 as uuid } from 'uuid';
-import patientData from '../../data/patients';
-import { NewPatient, NonSensitivePatient, Patient, EntryWithoutId } from '../types';
+import patientData from '../../data/patients.ts';
+import type { NewPatient, NonSensitivePatient, Patient, EntryWithoutId } from '../types.ts';
 
 const removeSensitiveData = (patient: Patient): NonSensitivePatient => {
   const { id, name, dateOfBirth, gender, occupation } = patient;

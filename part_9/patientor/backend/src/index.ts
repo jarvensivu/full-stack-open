@@ -1,8 +1,8 @@
 import express from 'express';
 import cors from 'cors';
-import diagnoseRouter from './routes/diagnoses';
-import patientRouter from './routes/patients';
-import pingRouter from './routes/ping';
+import diagnoseRouter from './routes/diagnoses.ts';
+import patientRouter from './routes/patients.ts';
+import pingRouter from './routes/ping.ts';
 
 const app = express();
 

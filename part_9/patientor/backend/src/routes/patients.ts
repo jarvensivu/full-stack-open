@@ -1,6 +1,6 @@
 import express from "express";
-import patientService from "../services/patientService";
-import { toEntry, toNewPatient } from "../utils";
+import patientService from "../services/patientService.ts";
+import { toEntry, toNewPatient } from "../utils.ts";
 
 const router = express.Router();
 

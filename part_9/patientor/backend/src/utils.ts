@@ -1,11 +1,10 @@
-import {
+import { Gender, HealthCheckRating } from "./types.ts";
+import type {
   NewPatient,
-  Gender,
   EntryWithoutId,
   Diagnosis,
-  HealthCheckRating,
   SickLeave,
-} from "./types";
+} from "./types.ts";
 
 const isString = (text: unknown): text is string => {
   return typeof text === "string" || text instanceof String;
