@@ -1,16 +1,12 @@
-import { isNotNumber } from "./utils";
+import { isNotNumber } from "./utils.ts";
 
-const enum Rating {
-  Bad = 1,
-  NotTooBad = 2,
-  Good = 3,
-}
+type Rating = 1 | 2 | 3;
 
-const enum RatingDescription {
-  Bad = "You can do better!",
-  NotTooBad = "Not too bad but could be better!",
-  Good = "Good job!",
-}
+const RatingDescription = {
+  1: "You can do better!",
+  2: "Not too bad but could be better!",
+  3: "Good job!",
+} as const;
 
 interface Result {
   periodLength: number;
@@ -44,19 +40,19 @@ const parseArguments = (args: string[]): ExerciseValues => {
 };
 
 const calculateRating = (average: number, target: number): Rating => {
-  if (average < (target / 2)) return Rating.Bad;
-  if (average < target) return Rating.NotTooBad;
-  return Rating.Good;
+  if (average < (target / 2)) return 1;
+  if (average < target) return 2;
+  return 3;
 };
 
 const getDesciption = (rating: Rating): string => {
   switch (rating) {
-    case Rating.Bad:
-      return RatingDescription.Bad;
-    case Rating.NotTooBad:
-      return RatingDescription.NotTooBad;
-    case Rating.Good:
-      return RatingDescription.Good;
+    case 1:
+      return RatingDescription[1];
+    case 2:
+      return RatingDescription[2];
+    case 3:
+      return RatingDescription[3];
     default:
       throw new Error("Invalid rating!");
   }
@@ -81,7 +77,7 @@ const calculateExercises = (dailyExerciseHours: number[], target: number ): Resu
   };
 };
 
-if (require.main === module){
+if (process.argv[1] === import.meta.filename){
   try {
     const { dailyExerciseHours, targetAmount } = parseArguments(process.argv);
     console.log(calculateExercises(dailyExerciseHours, targetAmount));

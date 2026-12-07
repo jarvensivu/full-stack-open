@@ -2,13 +2,14 @@
   "name": "health-app",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "ts-node": "ts-node",
-    "calculateBmi": "ts-node bmiCalculator.ts",
-    "calculateExercises": "ts-node exerciseCalculator.ts",
-    "start": "ts-node index.ts",
-    "dev": "ts-node-dev index.ts",
+    "tsc": "tsc",
+    "calculateBmi": "tsc && node bmiCalculator.ts",
+    "calculateExercises": "tsc && node exerciseCalculator.ts",
+    "start": "node index.ts",
+    "dev": "concurrently \"tsc --watch\" \"node --watch index.ts\"",
     "lint": "eslint ."
   },
   "author": "Juha Järvensivu",
@@ -19,12 +20,10 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@stylistic/eslint-plugin": "^6.0.1",
-    "@types/eslint__js": "^8.42.3",
     "@types/express": "^5.0.6",
     "@types/node": "^20.17.10",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
-    "ts-node": "^10.9.2",
-    "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0"
   }

@@ -1,15 +1,14 @@
-import { isNotNumber } from "./utils";
+import { isNotNumber } from "./utils.ts";
 
-const enum BmiCategory {
-  UnderweightSevereThinness = 'Underweight (severe thinness)',
-  UnderweightModerateThinness = 'Underweight (moderate thinness)',
-  UnderweightMildThinness = 'Underweight (mild thinness)',
-  NormalHealthyWeight = 'Normal (healthy weight)',
-  Overweight = 'Overweight',
-  ObeseClassI = 'Obese Class I (Moderate)',
-  ObeseClassII = 'Obese Class II (Severe)',
-  ObeseClassIII = 'Obese Class III (Very severe)',
-}
+type BmiCategory =
+  | 'Underweight (severe thinness)'
+  | 'Underweight (moderate thinness)'
+  | 'Underweight (mild thinness)'
+  | 'Normal (healthy weight)'
+  | 'Overweight'
+  | 'Obese Class I (Moderate)'
+  | 'Obese Class II (Severe)'
+  | 'Obese Class III (Very severe)';
 
 interface BmiValues {
   height: number;
@@ -32,17 +31,17 @@ const parseArguments = (args: string[]): BmiValues => {
 const calculateBmi = (height: number, weight: number): BmiCategory => {
   const bmi = weight / Math.pow(height / 100, 2);
 
-  if (bmi < 16) return BmiCategory.UnderweightSevereThinness;
-  if (bmi < 17) return BmiCategory.UnderweightModerateThinness;
-  if (bmi < 18.5) return BmiCategory.UnderweightMildThinness;
-  if (bmi < 25) return BmiCategory.NormalHealthyWeight;
-  if (bmi < 30) return BmiCategory.Overweight;
-  if (bmi < 35) return BmiCategory.ObeseClassI;
-  if (bmi < 40) return BmiCategory.ObeseClassII;
-  return BmiCategory.ObeseClassIII;
+  if (bmi < 16) return 'Underweight (severe thinness)';
+  if (bmi < 17) return 'Underweight (moderate thinness)';
+  if (bmi < 18.5) return 'Underweight (mild thinness)';
+  if (bmi < 25) return 'Normal (healthy weight)';
+  if (bmi < 30) return 'Overweight';
+  if (bmi < 35) return 'Obese Class I (Moderate)';
+  if (bmi < 40) return 'Obese Class II (Severe)';
+  return 'Obese Class III (Very severe)';
 };
 
-if (require.main === module) {
+if (process.argv[1] === import.meta.filename) {
   try {
     const { height, weight } = parseArguments(process.argv);
     console.log(calculateBmi(height, weight));
