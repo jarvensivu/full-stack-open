@@ -1,13 +1,14 @@
 {
-  "name": "ilaris-diaries",
+  "name": "flight-diary-backend",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "tsc": "tsc",
-    "dev": "ts-node-dev src/index.ts",
-    "lint": "eslint .",
-    "start": "node build/index.js"
+    "start": "node --experimental-transform-types --disable-warning=ExperimentalWarning src/index.ts",
+    "dev": "concurrently \"tsc --watch\" \"node --watch --experimental-transform-types --disable-warning=ExperimentalWarning src/index.ts\"",
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",
@@ -15,10 +16,10 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@stylistic/eslint-plugin": "^6.0.1",
-    "@types/eslint__js": "^8.42.3",
     "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
-    "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0"
   },

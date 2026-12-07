@@ -1,8 +1,10 @@
-import diaryData from '../../data/entries';
+import diaryData from '../../data/entries.ts';
 
-import { 
-  NonSensitiveDiaryEntry, DiaryEntry, NewDiaryEntry
- } from '../types';
+import type {
+  NonSensitiveDiaryEntry,
+  DiaryEntry,
+  NewDiaryEntry
+} from '../types.ts';
 
 const diaries: DiaryEntry[] = diaryData;
 

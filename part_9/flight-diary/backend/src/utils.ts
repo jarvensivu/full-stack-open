@@ -1,5 +1,5 @@
 
-import { NewDiaryEntry, Weather, Visibility } from './types';
+import { type NewDiaryEntry, Weather, Visibility } from './types.ts';
 
 const isString = (text: unknown): text is string => {
   return typeof text === 'string' || text instanceof String;
@@ -58,7 +58,7 @@ const toNewDiaryEntry = (object: unknown): NewDiaryEntry => {
       date: parseDate(object.date),
       comment: parseComment(object.comment)
     };
-  
+
     return newEntry;
   }
 

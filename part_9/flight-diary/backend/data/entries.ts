@@ -1,5 +1,5 @@
-import { DiaryEntry } from "../src/types";
-import toNewDiaryEntry from "../src/utils";
+import type { DiaryEntry } from "../src/types.ts";
+import toNewDiaryEntry from "../src/utils.ts";
 
 const data = [
   {

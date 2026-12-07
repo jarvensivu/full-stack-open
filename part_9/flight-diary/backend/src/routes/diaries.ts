@@ -1,8 +1,8 @@
 import express from 'express';
 
-import diaryService from '../services/diaryService';
+import diaryService from '../services/diaryService.ts';
 
-import toNewDiaryEntry from '../utils';
+import toNewDiaryEntry from '../utils.ts';
 
 const router = express.Router();
 
